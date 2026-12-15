@@ -75,7 +75,7 @@ class TestQualityControlCollector(unittest.TestCase):
         d = Path(tempfile.mkdtemp())
         metrics = [qc.build_detected_rois_metric("plane_0", 4, "roi.png")]
         qc_obj = qc.build_quality_control(metrics)
-        self.assertEqual(qc_obj.default_grouping, ["evaluation"])
+        self.assertEqual(qc_obj.default_grouping, ["type", "evaluation"])
         self.assertEqual(len(qc_obj.metrics), 1)
         out = qc.write_quality_control_json(qc_obj, d)
         self.assertEqual(out.name, "quality_control.json")
